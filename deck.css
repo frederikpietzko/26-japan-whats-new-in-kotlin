@@ -1,0 +1,256 @@
+/*
+  Slide-level styling for the deck (cover, section openers, code and diagram
+  slides, agenda). Carried over from the 26-agentic-engineering-korea decks so
+  the talks read as one series; deck-specific rules go into styles.css.
+*/
+
+:root {
+  --drawn-annotation-color: var(--dg-purple, #7954f6);
+  --code-window-columns: 80;
+}
+
+/* ---------- cover ---------- */
+
+.presentation-cover {
+  --cover-text-width: 64%;
+}
+
+.presentation-cover h1 {
+  max-width: none;
+  font-size: 4.4rem !important;
+  /* The theme's `leading-20` (5rem) is shorter than this headline's font size,
+     so descenders fall outside the line box and get clipped. */
+  line-height: 1.15;
+  padding-bottom: 0.12em;
+  text-wrap: balance;
+  background: var(--dg-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.presentation-cover h2 {
+  font-size: 1.9rem;
+  text-wrap: balance;
+}
+
+.presentation-cover p {
+  font-size: 1.2rem;
+  opacity: 0.75;
+}
+
+.kodee-character { z-index: 0; }
+
+/* ---------- section openers (`layout: intro` + `class: section-intro`) ---------- */
+
+.section-intro {
+  /* Kodee stays featured on section openers, so the title wraps in a column
+     that clears the mascot instead of running under it. */
+  --cover-text-width: 56%;
+  --section-intro-title-size: 3.4rem;
+}
+
+.section-intro h1 {
+  font-size: var(--section-intro-title-size) !important;
+  line-height: 1.2;
+  padding-bottom: 0.12em;
+  font-weight: 800;
+  max-width: none;
+  text-wrap: balance;
+  background: var(--dg-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.section-intro h1::after {
+  content: '';
+  display: block;
+  width: 6rem;
+  height: 0.35rem;
+  margin-top: 1.25rem;
+  border-radius: 999px;
+  background: var(--dg-gradient);
+}
+
+.section-intro h2 {
+  margin-top: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+/* ---------- content slides ---------- */
+
+/* Titles are full-sentence statements, so they are smaller than a section
+   opener and sit tight above the diagram or code that proves them. */
+.code-slide h1,
+.diagram-slide h1 {
+  font-size: 2.1rem !important;
+  line-height: 1.2;
+  max-width: none;
+  text-wrap: balance;
+}
+
+.diagram-slide h1 {
+  margin-bottom: 0.25rem;
+}
+
+/* A headline sitting directly on a code window looks cramped. */
+.code-slide h1 {
+  margin-bottom: 1.75rem;
+}
+
+/* Two code windows stacked on one slide need a visible gap so they don't read
+   as one block. `!important` because Slidev sets
+   `.slidev-code-wrapper { margin: var(--slidev-code-margin) !important }`. */
+.slidev-layout .slidev-code-wrapper ~ .slidev-code-wrapper {
+  margin-top: 1.5rem !important;
+}
+
+/* Side-by-side code windows (`<div class="code-pair">`). */
+.code-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  /* The theme computes the font from the full canvas width, so a half-width
+     window needs twice the columns of the line length it shows. */
+  --code-window-columns: 88;
+}
+
+.code-pair .slidev-code-wrapper ~ .slidev-code-wrapper {
+  margin-top: 0 !important;
+}
+
+/* A side-by-side pair whose windows are labelled (language or file name): the label
+   sits above each code window so the audience knows which side is which. */
+.code-pair .lang-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+/* A dense snippet that has to stay whole gets a smaller font on its slide
+   instead of being cut. */
+.code-dense {
+  --code-window-columns: 92;
+}
+
+.code-tight {
+  --code-window-columns: 100;
+}
+
+/* Click-revealed punchline under a code window: fade and rise in. */
+.reveal-below {
+  margin-top: 1.5rem;
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.reveal-below.slidev-vclick-hidden {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+/* One-line statement under a diagram or code window. */
+.punchline {
+  margin-top: 1.6rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- agenda ---------- */
+
+.agenda {
+  --cover-text-width: 66%;
+}
+
+.agenda ol {
+  counter-reset: agenda;
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 0;
+}
+
+.agenda ol li {
+  counter-increment: agenda;
+  display: flex;
+  align-items: baseline;
+  gap: 2.2rem;
+  padding: 0.5rem 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  border-bottom: 1px solid color-mix(in srgb, var(--dg-purple) 25%, transparent);
+}
+
+.agenda ol li:last-child {
+  border-bottom: none;
+}
+
+.agenda ol li::before {
+  content: counter(agenda, decimal-leading-zero);
+  flex: none;
+  min-width: 2.2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  background: var(--dg-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ---------- two-column chips ---------- */
+
+/* "Went well / went badly" slide (carried over from the Korea decks): two
+   columns of chips instead of a list. */
+.fit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2.6rem;
+  zoom: 1.5;
+}
+
+.fit .dg-chips.col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.fit .dg-chip {
+  justify-content: flex-start;
+  font-size: 1.1rem;
+  padding: 0.75rem 1rem;
+  white-space: normal;
+  text-align: left;
+}
+
+/* ---------- PDF export ---------- */
+
+/* Chromium prints `background-clip: text` as a masked gradient, and Apple's PDF
+   renderer (Preview, Safari, iOS) draws that mask as a solid box over the
+   title. Slidev exports with screen media, so `@media print` never matches; the
+   export renders into `#print-container`, where gradient text falls back to
+   the gradient's first colour. */
+#print-container .presentation-cover h1,
+#print-container .section-intro h1,
+#print-container .agenda ol li::before,
+#print-container .dg-gradient-text {
+  background: none;
+  color: var(--dg-purple);
+}
+
+/* Same renderer, second artefact: the soft glow of an accented diagram box
+   (`.dg-box.accent`) comes out of the PDF as a hard lavender rectangle. The
+   gradient border still marks the box, so the export drops the glow. */
+#print-container .dg-box.accent {
+  box-shadow: none;
+}
+

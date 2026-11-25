@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Slidev": {
+      "command": "npx",
+      "args": ["slidev", "mcp", "slides.md"]
+    }
+  }
+}

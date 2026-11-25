@@ -1,0 +1,301 @@
+/*
+  Diagram kit (boxes, chips, arrows) carried over from the 26-agentic-engineering-korea decks.
+
+  The author prefers drawn architecture over bullet lists, so most content
+  slides carry an HTML/CSS diagram. These classes are the vocabulary every
+  diagram component uses - boxes, chips, labels and arrows - so the two decks
+  look like one series and a new diagram is a few lines of markup instead of a
+  new stylesheet.
+*/
+
+:root {
+  --dg-purple: #7954f6;
+  --dg-pink: #eb55e6;
+  --dg-green: #4c9a2a;
+  --dg-red: #e5484d;
+  --dg-amber: #d97706;
+  --dg-ink: #1f2023;
+  /* Opaque on purpose: panel tints are painted over a gradient border-box,
+     so a translucent surface would let the frame flood the whole panel. */
+  --dg-surface: #ffffff;
+  --dg-gradient: linear-gradient(120deg, var(--dg-purple), var(--dg-pink));
+  --dg-green-gradient: linear-gradient(120deg, #6db33f, #2f8f6b);
+  --dg-red-gradient: linear-gradient(120deg, #e5484d, #f76b15);
+}
+
+html.dark {
+  --dg-ink: #f4f2f7;
+  --dg-surface: #1f2023;
+  --dg-green: #7cc35a;
+}
+
+.dg {
+  color: var(--dg-ink);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+/* ---------- boxes ---------- */
+
+/* Gradient frame as a background, not a border: `border-image` loses the
+   rounded corners. */
+.dg-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--dg-purple) 7%, var(--dg-surface)),
+      color-mix(in srgb, var(--dg-pink) 5%, var(--dg-surface))) padding-box,
+    var(--dg-gradient) border-box;
+}
+
+.dg-box.accent {
+  border-width: 3px;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--dg-purple) 16%, var(--dg-surface)),
+      color-mix(in srgb, var(--dg-pink) 12%, var(--dg-surface))) padding-box,
+    var(--dg-gradient) border-box;
+  box-shadow: 0 0.8rem 2.5rem -1rem color-mix(in srgb, var(--dg-purple) 45%, transparent);
+}
+
+/* Spring-owned parts of a diagram (Spring AI, Spring Boot) get the Spring green
+   frame, so "framework" and "my code" are told apart at a glance. */
+.dg-box.green {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, #6db33f 9%, var(--dg-surface)),
+      color-mix(in srgb, #2f8f6b 6%, var(--dg-surface))) padding-box,
+    var(--dg-green-gradient) border-box;
+}
+
+.dg-box.green.accent {
+  border-width: 3px;
+  box-shadow: 0 0.8rem 2.5rem -1rem color-mix(in srgb, #6db33f 45%, transparent);
+}
+
+/* Untrusted or attacking parts (a poisoned invoice, an open door). */
+.dg-box.danger {
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--dg-red) 10%, var(--dg-surface)),
+      color-mix(in srgb, #f76b15 6%, var(--dg-surface))) padding-box,
+    var(--dg-red-gradient) border-box;
+}
+
+/* External systems the app does not own (model providers, databases). */
+.dg-box.plain {
+  background: color-mix(in srgb, var(--dg-ink) 4%, var(--dg-surface));
+  border: 1.5px dashed color-mix(in srgb, var(--dg-ink) 30%, transparent);
+}
+
+.dg-box.ghost {
+  background: transparent;
+  border: 1.5px dashed color-mix(in srgb, var(--dg-purple) 35%, transparent);
+}
+
+.dg-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.dg-head .dg-icon {
+  flex: none;
+  font-size: 1.5rem;
+  color: var(--dg-purple);
+}
+
+.dg-box.green .dg-head .dg-icon { color: var(--dg-green); }
+.dg-box.danger .dg-head .dg-icon { color: var(--dg-red); }
+
+.dg-gradient-text {
+  background: var(--dg-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.dg-sub {
+  font-size: 0.95rem;
+  font-weight: 500;
+  opacity: 0.72;
+  line-height: 1.3;
+}
+
+/* ---------- chips and labels ---------- */
+
+.dg-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--dg-ink);
+  background: color-mix(in srgb, var(--dg-ink) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--dg-purple) 30%, transparent);
+}
+
+.dg-chip.code {
+  font-family: var(--slidev-code-font-family, 'JetBrains Mono', monospace);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.dg-chip.muted {
+  border-style: dashed;
+  opacity: 0.65;
+}
+
+.dg-chip.hot {
+  border-color: transparent;
+  color: #fff;
+  background: var(--dg-gradient);
+}
+
+.dg-chip.green {
+  border-color: color-mix(in srgb, var(--dg-green) 55%, transparent);
+  background: color-mix(in srgb, var(--dg-green) 10%, transparent);
+}
+
+.dg-chip.danger {
+  border-color: color-mix(in srgb, var(--dg-red) 60%, transparent);
+  background: color-mix(in srgb, var(--dg-red) 10%, transparent);
+}
+
+.dg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dg-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.dg-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ---------- arrows ---------- */
+
+/* Horizontal arrow with an optional label above the shaft. Shaft and head sit
+   on one row so the triangle always meets the line, whatever the width. */
+.dg-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 4.5rem;
+}
+
+.dg-arrow-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dg-arrow-shaft {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.dg-arrow-shaft::before {
+  content: '';
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--dg-gradient);
+}
+
+.dg-arrow-shaft::after {
+  content: '';
+  flex: none;
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-left: 13px solid var(--dg-pink);
+  border-right: 0;
+}
+
+.dg-arrow.left .dg-arrow-shaft { flex-direction: row-reverse; }
+.dg-arrow.left .dg-arrow-shaft::after {
+  border-left: 0;
+  border-right: 13px solid var(--dg-purple);
+}
+
+/* Vertical arrow, pointing down (or up with `.up`). */
+.dg-varrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 2.6rem;
+}
+
+.dg-varrow::before {
+  content: '';
+  flex: 1;
+  width: 3px;
+  min-height: 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--dg-purple), var(--dg-pink));
+}
+
+.dg-varrow::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-top: 12px solid var(--dg-pink);
+  border-bottom: 0;
+}
+
+.dg-varrow.up { flex-direction: column-reverse; }
+.dg-varrow.up::after {
+  border-top: 0;
+  border-bottom: 12px solid var(--dg-purple);
+}
+
+.dg-varrow .dg-arrow-label {
+  order: -1;
+}
+
+/* ---------- reveals ---------- */
+
+/* Slidev only animates the opacity of a v-click reveal; the rise is declared
+   here so diagram parts fade in and rise instead of popping. */
+.dg-reveal,
+.dg [data-slidev-no-animation],
+.dg .slidev-vclick-target {
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.dg .slidev-vclick-hidden {
+  opacity: 0 !important;
+  transform: translateY(0.75rem);
+}

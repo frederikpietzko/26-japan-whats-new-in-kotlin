@@ -1,0 +1,4 @@
+/* Deck look: the diagram kit and the slide-level styles. Deck-specific rules go
+   below, each with a comment explaining *why* the rule exists. */
+@import './diagram.css';
+@import './deck.css';
