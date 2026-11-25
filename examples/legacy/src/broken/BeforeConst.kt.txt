@@ -1,0 +1,14 @@
+package legacy
+
+import jakarta.validation.constraints.NotBlank
+
+annotation class Query(val value: String)
+
+const val FIND_ACTIVE = """
+    SELECT * FROM users
+    WHERE active = true
+""".trimIndent()
+
+data class SignUp(
+    @NotBlank val email: String,
+)

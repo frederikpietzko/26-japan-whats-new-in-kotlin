@@ -6,3 +6,8 @@ dist
 .remote-assets
 components.d.ts
 .playwright-mcp
+
+# Gradle example builds
+examples/**/build
+examples/**/.gradle
+examples/**/.kotlin

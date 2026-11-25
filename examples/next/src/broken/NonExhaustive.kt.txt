@@ -1,0 +1,7 @@
+package richerrors
+
+fun missing(id: Long): String =
+    when (val user = loadUser(id)) {
+        is User -> user.email
+        is NotFound -> "404"
+    }

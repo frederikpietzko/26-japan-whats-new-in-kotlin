@@ -1,5 +1,5 @@
 ---
-title: What's new in Kotlin
+title: What's new in Kotlin for Backend?
 drawings:
   persist: false
 transition: fade
@@ -19,14 +19,21 @@ themeConfig:
   kodee: wave
 ---
 
-# What's new in Kotlin
+# What's new in Kotlin for Backend?
 
-## Japan 2026
+## Kotlin 2.3 → 2.5, and what comes next
+
+Japan 2026
 
 <!--
-- Who I am, one sentence
-- Placeholder cover: replace title, subtitle and these notes once the outline exists
+- Quick intro: me, backend Kotlin at JetBrains (Exposed, kotlinx.rpc)
+- Today: the 2026 releases, then the language features coming next
+- Everything on the slides was compiled with 2.5.0-RC2 or a 2.5.20 dev build
 -->
+
+---
+src: ./pages/00-intro.md
+---
 
 ---
 layout: intro
@@ -35,13 +42,38 @@ class: agenda
 
 # What we'll cover
 
-1. Placeholder section one
-2. Placeholder section two
+1. Language
+2. Java and the JVM ecosystem
+3. Standard library
+4. Coming next
+5. Libraries
 
 <!--
-- Replace with the real agenda; the agenda is the only slide with a list
+- Five stops, backend first: Spring, JPA, Maven, Lombok
+- Coming next: rich errors, value classes, companion blocks
+- Libraries at the end: Exposed and kotlinx.rpc
 -->
 
 ---
-src: ./pages/01-example.md
+src: ./pages/01-language.md
+---
+
+---
+src: ./pages/02-jvm.md
+---
+
+---
+src: ./pages/03-stdlib.md
+---
+
+---
+src: ./pages/04-coming-next.md
+---
+
+---
+src: ./pages/05-libraries.md
+---
+
+---
+src: ./pages/06-thanks.md
 ---

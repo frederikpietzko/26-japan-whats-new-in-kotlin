@@ -2,3 +2,56 @@
    below, each with a comment explaining *why* the rule exists. */
 @import './diagram.css';
 @import './deck.css';
+
+/* Short snippets get fewer columns, so the font grows and stays readable from
+   the back row; the theme sizes code by columns, not by line count. */
+.code-large {
+  --code-window-columns: 64;
+}
+
+/* Release train: the stability ladder sits under the timeline as one centred
+   row, so "how a feature graduates" reads left to right like the releases. */
+.ladder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 3.2rem;
+  zoom: 1.3;
+}
+
+.ladder .dg-arrow {
+  min-width: 3rem;
+}
+
+/* Annotation targets: the chips under the code say where the annotation ends
+   up in bytecode; they light up as the magic move steps through the syntax. */
+.targets {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2rem;
+  zoom: 1.3;
+}
+
+.targets .dg-chip {
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
+}
+
+/* Valhalla: the preview flags under the memory picture, centred. */
+.flags {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  zoom: 1.2;
+}
+
+/* Thank-you slide: the links stack under "Questions?" inside the text column
+   that clears the featured Kodee. */
+.thanks-links {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 2rem;
+  zoom: 1.2;
+}
