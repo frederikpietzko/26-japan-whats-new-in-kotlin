@@ -75,5 +75,5 @@ src: ./pages/05-libraries.md
 ---
 
 ---
-src: ./pages/06-thanks.md
+src: ./pages/06-qa.md
 ---

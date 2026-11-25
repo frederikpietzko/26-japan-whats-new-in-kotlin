@@ -7,3 +7,7 @@ Slidev deck using `slidev-theme-kotlin`.
 
 Slide conventions live in [AGENTS.md](./AGENTS.md); the agent skills are in `.agents/skills/`
 (`.claude/skills` is a symlink to it).
+
+Deployed to GitHub Pages on every push to `main` (`.github/workflows/deploy.yaml`):
+<https://frederikpietzko.github.io/26-japan-whats-new-in-kotlin/>. The QR code on the Q&A slide
+(`public/assets/qrcode.svg`) points there.
