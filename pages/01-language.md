@@ -140,6 +140,36 @@ class Order {
 - Smart cast to the field type inside the class
 - Stable since 2.4; classic case is StateFlow over MutableStateFlow
 - Only for val, field is always private
+- Handover: one catch for JPA users, next slide
+-->
+
+---
+class: code-slide code-large
+---
+
+# Backing fields in entities
+
+<InlineCompilerError text="field = mutableListOf()" message="Properties with explicit backing fields must be final.">
+
+```kotlin no-compile
+@Entity
+class Author {
+    @Id @GeneratedValue
+    var id: Long? = null
+
+    @OneToMany(mappedBy = "author")
+    val books: List<Book>
+        field = mutableListOf()
+}
+```
+
+</InlineCompilerError>
+
+<!--
+- Say it: being upfront, one place where this doesn't work yet: JPA entities
+- kotlin-jpa (and kotlin-spring) make the property open, explicit backing fields need final: error on the field (KT-85197)
+- We're working on it: this code should compile as written, no change on your side (KT-90583, planned for 2.5.20)
+- My tickets, feedback welcome
 -->
 
 ---
