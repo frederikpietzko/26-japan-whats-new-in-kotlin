@@ -25,6 +25,30 @@ kodee: heart
 class: diagram-slide
 ---
 
+# State of Kotlin 2026
+
+<CardGrid :columns="3" :scale="1.45" :cards="[
+  { title: '8.1M', body: 'Kotlin developers worldwide, estimated', icon: 'users' },
+  { title: '50%+', body: 'use Kotlin for backend work', icon: 'cloud' },
+  { title: '61%', body: 'of backend Kotlin developers use Spring', icon: 'enterprise' },
+  { title: '51%', body: 'of backend Kotlin developers use Ktor', icon: 'network' },
+  { title: '8×', body: 'Kotlin adoption in Spring Boot 2 → 3 migrations', icon: 'chart-line', variant: 'accent' },
+  { title: '70%', body: 'of new backend adopters already had Spring', icon: 'renew' },
+]" />
+
+<!--
+- Say it: half of all Kotlin developers write backend code, and most of them next to Spring
+- Source: kotlinlang.org/state-of-kotlin-2026, IDE data plus the survey
+- Spring and Ktor add up to more than 100%: many teams use both
+- 8x: projects that migrated Spring Boot 2 to 3 adopted Kotlin eight times more often than teams that stayed
+  - Spring Boot 4 is the next migration moment; we come back to it in the JVM section
+- Strategic Spring partnership since 2025, security and support policy for the stdlib since 2026
+-->
+
+---
+class: diagram-slide
+---
+
 # Release train
 
 <Timeline :items="[

@@ -91,6 +91,47 @@ plugins {
 class: code-slide code-dense
 ---
 
+# kotlinx.serialization starter
+
+````md magic-move
+```kts gradle no-compile
+plugins {
+    kotlin("plugin.serialization") version "2.4.21"
+}
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-kotlinx-serialization-json")
+}
+```
+```kotlin no-compile
+@Serializable
+data class UserResponse(val id: Long, val email: String)
+
+@RestController
+class UserController(private val users: UserService) {
+    @GetMapping("/users/{id}")
+    fun get(@PathVariable id: Long): UserResponse = users.find(id)
+}
+```
+```properties
+spring.kotlinx.serialization.json.ignore-unknown-keys=true
+spring.kotlinx.serialization.json.naming-strategy=snake_case
+```
+````
+
+<!--
+- Say it: Spring Boot 4 has a starter for kotlinx.serialization, no Jackson module needed
+- One starter: a Json bean plus the HTTP message converter, registered before the other JSON converters
+- [click] Plain @Serializable classes in controllers, compile-time serializers, no reflection
+  - With Jackson on the classpath as well, only @Serializable types go through kotlinx.serialization
+- [click] The Json bean is configured from spring.kotlinx.serialization.json.* (Boot 4.2)
+  - naming-strategy: snake_case or kebab_case
+-->
+
+---
+class: code-slide code-dense
+---
+
 # Maven, the short version
 
 ````md magic-move

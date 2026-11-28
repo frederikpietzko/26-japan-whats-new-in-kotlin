@@ -45,11 +45,13 @@ class: agenda
 1. Language
 2. Java and the JVM ecosystem
 3. Standard library
-4. Coming next
-5. Libraries
+4. Tooling for agents
+5. Coming next
+6. Libraries
 
 <!--
-- Five stops, backend first: Spring, JPA, Maven, Lombok
+- Six stops, backend first: Spring, JPA, Maven, Lombok
+- Tooling for agents: the IDE as a tool for coding agents
 - Coming next: rich errors, value classes, companion blocks
 - Libraries at the end: Exposed and kotlinx.rpc
 -->
@@ -67,13 +69,17 @@ src: ./pages/03-stdlib.md
 ---
 
 ---
-src: ./pages/04-coming-next.md
+src: ./pages/04-agents.md
 ---
 
 ---
-src: ./pages/05-libraries.md
+src: ./pages/05-coming-next.md
 ---
 
 ---
-src: ./pages/06-qa.md
+src: ./pages/06-libraries.md
+---
+
+---
+src: ./pages/07-qa.md
 ---

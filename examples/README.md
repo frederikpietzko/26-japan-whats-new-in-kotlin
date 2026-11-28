@@ -5,7 +5,7 @@ result shown on a slide is reproduced here first).
 
 | Build | Kotlin | What it covers |
 |-------|--------|----------------|
-| `release/` | 2.5.0-RC2 | everything that ships in 2.5.0, plus the 2.3 / 2.4 features |
+| `release/` | 2.5.0-RC2 | everything that ships in 2.5.0, plus the 2.3 / 2.4 features (strict equality and context-sensitive resolution behind their flags) |
 | `next/` | 2.5.20-dev (bootstrap) | rich errors, inline value classes, `lateinit val` |
 | `legacy/` | 2.3.21 | "before" behaviour: compile-time constants, annotation targets |
 

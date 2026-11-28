@@ -8,7 +8,7 @@ class: section-intro
 ## What changed in your code this year
 
 <!--
-- Six features: fewer silent bugs, less boilerplate
+- Fewer silent bugs, less boilerplate
 - All compiled with 2.5.0-RC2
 -->
 
@@ -58,6 +58,43 @@ fun handle(order: Order, repository: OrderRepository) {
 - [click] Fix: use the result
 - [click] Your own code: @MustUseReturnValues on a file or class, or -Xreturn-value-checker=full
 - Opt out: @IgnorableReturnValue, or val _ = at the call site
+-->
+
+---
+class: code-slide
+---
+
+# Strict equality
+
+<Warning text="order.id == user.id" message="Comparison is always unsuccessful because 'OrderId' and 'UserId' are incompatible types with structural equality." :until="1">
+
+````md magic-move
+```kotlin no-compile
+data class UserId(val value: Long)
+data class OrderId(val value: Long)
+
+if (order.id == user.id) {
+    refund(order)
+}
+```
+```kotlin no-compile
+data class UserId(val value: Long)
+data class OrderId(val value: Long)
+
+if (order.ownerId == user.id) {
+    refund(order)
+}
+```
+````
+
+</Warning>
+
+<!--
+- Say it: typed IDs, and still comparing the wrong ones: it compiles, it is always false, nobody gets a refund
+- 2.5: strict equality for structural classes, opt-in with -Xstrict-equality-for-structural-classes
+  - Data classes, data objects, final value classes, enums
+- [click] The fix: the owner, not the order
+- @JvmInline value classes were already stricter: comparing two different ones is an error today
 -->
 
 ---
@@ -203,6 +240,43 @@ interface UserRepository : CrudRepository<User, Long> {
 -->
 
 ---
+class: code-slide code-large
+---
+
+# Stable since 2.3
+
+````md magic-move
+```kotlin no-compile
+fun label(status: Status): String {
+    if (status == Status.CANCELLED) return "cancelled"
+    return when (status) {
+        Status.OPEN -> "open"
+        Status.PAID -> "paid"
+    }
+}
+```
+```kotlin no-compile
+fun greeting(id: Long): String =
+    "Hello, ${users[id]?.name ?: return "Hello, stranger!"}!"
+```
+```kotlin no-compile
+class UserCache {
+    typealias Entries = MutableMap<Long, User>
+
+    private val entries: Entries = ConcurrentHashMap()
+}
+```
+````
+
+<!--
+- Three small ones that went stable in 2.3, no flags
+- Data-flow exhaustiveness: CANCELLED was handled above, so the when needs no else
+- [click] return inside an expression body, when the return type is explicit
+  - greeting(1): Hello, alice!  greeting(2): Hello, stranger!
+- [click] Nested type aliases: the alias lives where it's used, not at file level
+-->
+
+---
 class: code-slide
 ---
 
@@ -239,6 +313,42 @@ val api: Path = ["api", "v1", "users"]
 - [click] Expected type picks the collection; no expected type means List
 - [click] Your own types: operator fun of in the companion
 - Java collection types can't be targets yet (KT-80494)
+-->
+
+---
+class: code-slide code-large
+---
+
+# Context-sensitive resolution
+
+````md magic-move
+```kotlin no-compile
+fun label(status: Status) = when (status) {
+    Status.OPEN -> "open"
+    Status.PAID -> "paid"
+    Status.CANCELLED -> "cancelled"
+}
+```
+```kotlin no-compile
+fun label(status: Status) = when (status) {
+    OPEN -> "open"
+    PAID -> "paid"
+    CANCELLED -> "cancelled"
+}
+```
+```kotlin no-compile
+fun cancel(order: Order) = order.copy(status = CANCELLED)
+
+fun isOpen(order: Order) = order.status == OPEN
+```
+````
+
+<!--
+- Say it: the compiler knows the type, so the Status. prefix is noise
+- [click] Experimental since 2.2: -Xcontext-sensitive-resolution
+  - Enum entries and sealed subclasses of the expected type
+- [click] Also for arguments and comparisons: the expected type is known there too
+- 2.3: a warning when an import makes it ambiguous (KT-77821)
 -->
 
 ---

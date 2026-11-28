@@ -30,6 +30,7 @@ kotlin {
             "-Xcompanion-blocks-and-extensions",
             "-Xfull-value-classes",
             "-Xstrict-equality-for-structural-classes",
+            "-Xcontext-sensitive-resolution",
         )
     }
 }
