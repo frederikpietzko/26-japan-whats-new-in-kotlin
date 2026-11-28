@@ -53,11 +53,15 @@ withDefaults(defineProps<{ items: Item[], scale?: number, offset?: number }>(), 
 
 /* Each item draws its share of the rail, so the line runs from the first dot
    to the last without a separately positioned element. */
+/* Fixed height, as tall as the accent dot: the line sits at 50% of the rail,
+   so a taller rail under the bigger accent dot would push its share down. */
 .tl-rail {
   position: relative;
   display: flex;
+  align-items: center;
   justify-content: center;
   width: calc(100% + 1.2rem);
+  height: 1.5rem;
   margin: 0.3rem 0;
 }
 
