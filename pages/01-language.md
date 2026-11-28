@@ -307,8 +307,12 @@ fun label(status: Status): String {
 }
 ```
 ```kotlin no-compile
-fun greeting(id: Long): String =
-    "Hello, ${users[id]?.name ?: return "Hello, stranger!"}!"
+fun findUser(id: String?): User? =
+    id?.toLongOrNull()?.let { users.findByIdOrNull(it) }
+```
+```kotlin no-compile
+fun findUser(id: String?): User? =
+    users.findByIdOrNull(id?.toLongOrNull() ?: return null)
 ```
 ```kotlin no-compile
 class UserCache {
@@ -322,8 +326,11 @@ class UserCache {
 <!--
 - Three small ones that went stable in 2.3, no flags
 - Data-flow exhaustiveness: CANCELLED was handled above, so the when needs no else
-- [click] return inside an expression body, when the return type is explicit
-  - greeting(1): Hello, alice!  greeting(2): Hello, stranger!
+- [click] Guarding an argument today: ?.let, and the actual call ends up in a lambda
+- [click] 2.3: return inside an expression body, when the return type is explicit
+  - The call reads straight, the guard sits on the argument it guards
+  - findUser("1") is alice, findUser("x") is null
+  - Kotlin 2.1 said: Returns are prohibited for functions with an expression body. Use block body
 - [click] Nested type aliases: the alias lives where it's used, not at file level
 -->
 

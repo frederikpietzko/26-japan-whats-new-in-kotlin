@@ -14,10 +14,16 @@ fun label(status: Status): String {
 
 class User(val name: String)
 
-val users = mapOf(1L to User("alice"))
+object users {
+    private val all = mapOf(1L to User("alice"))
+    fun findByIdOrNull(id: Long): User? = all[id]
+}
 
-fun greeting(id: Long): String =
-    "Hello, ${users[id]?.name ?: return "Hello, stranger!"}!"
+fun findUserBefore(id: String?): User? =
+    id?.toLongOrNull()?.let { users.findByIdOrNull(it) }
+
+fun findUser(id: String?): User? =
+    users.findByIdOrNull(id?.toLongOrNull() ?: return null)
 
 class UserCache {
     typealias Entries = MutableMap<Long, User>
@@ -31,6 +37,6 @@ class UserCache {
 
 fun main() {
     println(label(Status.PAID))
-    println(greeting(1))
-    println(greeting(2))
+    println(findUserBefore("1")?.name + " " + findUserBefore("x"))
+    println(findUser("1")?.name + " " + findUser("x"))
 }
