@@ -68,6 +68,11 @@ slides should look and read**.
   `examples/` project) before it goes on a slide. Change the example first, then the slide.
 - Side-by-side snippets: `<div class="code-pair">` with a `.lang-label` per window.
 - Use `sql` for query logs, not `console`.
+- A feature that is switched on for the whole project by a compiler flag shows the flag as a Gradle code
+  block on the click where the feature appears:
+  `<div v-click="N" class="flag-block reveal-below">` around a `kts gradle no-compile` fence with
+  `kotlin { compilerOptions.freeCompilerArgs.add("-X...") }`. `.flag-block` in `styles.css` renders it
+  denser than the slide's code. Warnings that only appear with the flag show on that same click.
 
 ## Animation
 

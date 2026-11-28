@@ -35,11 +35,21 @@ fun loadUser(id: Long): User | NotFound | PermissionDenied
 ```
 ````
 
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xrich-errors")
+}
+```
+
+</div>
+
 <!--
 - Today: exceptions nobody sees in the signature, or a sealed wrapper around every success
 - [click] Errors get their own hierarchy: error class, error object
 - The return type lists success and every error
-- Experimental in 2.5.20, JVM only (-Xrich-errors), KEEP-0462
+- Experimental in 2.5.20, JVM only: -Xrich-errors in a 2.5.20 dev build, KEEP-0462
 - Exceptions stay for bugs; rich errors are for expected failures
 -->
 
@@ -112,9 +122,20 @@ value class Money(val amount: BigDecimal, val currency: Currency)
 ```
 ````
 
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-XXLanguage:+ExplicitInlineValueClassesSyntax")
+}
+```
+
+</div>
+
 <!--
 - Today: @JvmInline value class, one field, a plain Long at runtime
 - [click] 2.5.20 Beta: inline value class, the same spelling on every platform; stable planned for 2.6
+  - Dev builds need the language flag; the release flag may differ
 - [click] A plain value class will mean a full value class with several fields
 - 2.6: functions taking inline classes callable from Java without mangled names (@JvmExposeBoxed)
 -->
@@ -152,6 +173,16 @@ value object Declined : PaymentResult
 
 </InlineCompilerError>
 </InlineCompilerError>
+
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xfull-value-classes")
+}
+```
+
+</div>
 
 <!--
 - A data class has identity: ===, synchronized, copy, componentN
@@ -213,6 +244,16 @@ println(UUID.Nil) // 00000000-0000-0000-0000-000000000000
 ```
 ````
 
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xcompanion-blocks-and-extensions")
+}
+```
+
+</div>
+
 <!--
 - companion object: a real object, allocated, Money.Companion from Java
 - [click] companion block: static-like members, no object behind them
@@ -248,12 +289,22 @@ class ReportJob {
 ```
 ````
 
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-XXLanguage:+LateinitVals")
+}
+```
+
+</div>
+
 <!--
 - lateinit var: anyone can reassign it, any time
 - [click] lateinit val: written once, checked on read (KEEP-0455)
 - The field is hidden, so DI annotations go on the setter: @set:Autowired
 - Alpha planned for 2.5.20; not thread-safe, no smart casts
-- Dev builds compile it, the runtime part isn't finished yet
+- Dev builds compile it with the language flag, the runtime part isn't finished yet; the release flag may differ
 -->
 
 ---

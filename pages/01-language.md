@@ -14,6 +14,7 @@ class: section-intro
 
 ---
 class: code-slide code-large
+kodee: false
 ---
 
 # Unused return values
@@ -52,11 +53,22 @@ fun handle(order: Order, repository: OrderRepository) {
 </Warning>
 </Warning>
 
+<div v-click="3" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xreturn-value-checker=full")
+}
+```
+
+</div>
+
 <!--
 - Strings are immutable: both results are thrown away
 - 2.5: checker on by default, stdlib results are must-use (preview since 2.3)
 - [click] Fix: use the result
-- [click] Your own code: @MustUseReturnValues on a file or class, or -Xreturn-value-checker=full
+- [click] Your own code: @MustUseReturnValues on a file or class
+- [click] Or the whole project at once: -Xreturn-value-checker=full
 - Opt out: @IgnorableReturnValue, or val _ = at the call site
 -->
 
@@ -66,9 +78,17 @@ class: code-slide
 
 # Strict equality
 
-<Warning text="order.id == user.id" message="Comparison is always unsuccessful because 'OrderId' and 'UserId' are incompatible types with structural equality." :until="1">
+<Warning text="order.id == user.id" message="Comparison is always unsuccessful because 'OrderId' and 'UserId' are incompatible types with structural equality." :at="1" :until="2">
 
 ````md magic-move
+```kotlin no-compile
+data class UserId(val value: Long)
+data class OrderId(val value: Long)
+
+if (order.id == user.id) {
+    refund(order)
+}
+```
 ```kotlin no-compile
 data class UserId(val value: Long)
 data class OrderId(val value: Long)
@@ -89,12 +109,24 @@ if (order.ownerId == user.id) {
 
 </Warning>
 
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xstrict-equality-for-structural-classes")
+}
+```
+
+</div>
+
 <!--
 - Say it: typed IDs, and still comparing the wrong ones: it compiles, it is always false, nobody gets a refund
-- 2.5: strict equality for structural classes, opt-in with -Xstrict-equality-for-structural-classes
-  - Data classes, data objects, final value classes, enums
+- Today: no warning, == calls equals and the compiler can't know what a hand-written equals accepts
+- [click] 2.5, opt-in: -Xstrict-equality-for-structural-classes, a warning
+  - Structural classes: data classes, data objects, final value classes, enums
+  - Their equals only matches the same class, so different types are always unequal (!= always true)
+  - New here are data classes and data objects; enums and @JvmInline value classes were already errors
 - [click] The fix: the owner, not the order
-- @JvmInline value classes were already stricter: comparing two different ones is an error today
 -->
 
 ---
@@ -128,14 +160,33 @@ data class User(val username: String, val email: String)
 val [username, email] = user
 println(email) // alice@example.com
 ```
+```kotlin no-compile
+data class User(val username: String, val email: String)
+
+val (email, username) = user
+println(email) // alice@example.com
+```
 ````
+
+<div v-click="4" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xname-based-destructuring=complete")
+}
+```
+
+</div>
 
 <!--
 - Positional: reorder a DTO and the values swap silently
 - [click] (val ...) matches property names, stable in 2.5
 - [click] Rename inside the parentheses
 - [click] Positional stays, explicit with brackets
-- Later: name-mismatch warnings, then val (a, b) itself becomes name-based
+- [click] Back to the first line, now with -Xname-based-destructuring=complete: the short form matches by name too
+  - Same code, prints alice@example.com instead of alice
+  - The plan: this becomes the default later, positional destructuring keeps the brackets
+  - In between: name-mismatch mode warns when the names don't match the properties
 -->
 
 ---
@@ -308,9 +359,19 @@ val api: Path = ["api", "v1", "users"]
 
 </TypeHint>
 
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xcollection-literals")
+}
+```
+
+</div>
+
 <!--
-- Experimental since 2.4 (-Xcollection-literals), Beta planned for 2.6
-- [click] Expected type picks the collection; no expected type means List
+- Experimental since 2.4, Beta planned for 2.6
+- [click] -Xcollection-literals; the expected type picks the collection, no expected type means List
 - [click] Your own types: operator fun of in the companion
 - Java collection types can't be targets yet (KT-80494)
 -->
@@ -342,6 +403,16 @@ fun cancel(order: Order) = order.copy(status = CANCELLED)
 fun isOpen(order: Order) = order.status == OPEN
 ```
 ````
+
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xcontext-sensitive-resolution")
+}
+```
+
+</div>
 
 <!--
 - Say it: the compiler knows the type, so the Status. prefix is noise
@@ -386,9 +457,19 @@ fun checkout(currentUser: CurrentUser, cart: Cart): Order =
 
 </TypeHint>
 
+<div v-click="1" class="flag-block reveal-below">
+
+```kts gradle no-compile
+kotlin {
+    compilerOptions.freeCompilerArgs.add("-Xexplicit-context-arguments")
+}
+```
+
+</div>
+
 <!--
 - Stable since 2.4: current user, tenant, transaction, without threading parameters through
 - Context receivers are gone since 2.3.20; this is the replacement
-- [click] Explicit context argument by name, no context block (experimental, stable planned for 2.6)
+- [click] Explicit context argument by name, no context block: -Xexplicit-context-arguments (experimental, stable planned for 2.6)
 - 2.3.20 changed overload resolution: same signature with and without context is now ambiguous
 -->

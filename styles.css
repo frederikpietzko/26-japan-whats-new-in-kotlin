@@ -88,3 +88,10 @@
   font-weight: 600;
   text-align: center;
 }
+
+/* Compiler flag that turns a feature on for the whole project, revealed under
+   the code it enables. Denser than the slide's code so the build snippet stays
+   secondary and fits under a full code window. */
+.flag-block {
+  --code-window-columns: 92;
+}

@@ -7,6 +7,7 @@ result shown on a slide is reproduced here first).
 |-------|--------|----------------|
 | `release/` | 2.5.0-RC2 | everything that ships in 2.5.0, plus the 2.3 / 2.4 features (strict equality and context-sensitive resolution behind their flags) |
 | `next/` | 2.5.20-dev (bootstrap) | rich errors, inline value classes, `lateinit val` |
+| `complete/` | 2.5.0-RC2 | `-Xname-based-destructuring=complete`: `val (a, b)` matches by name |
 | `legacy/` | 2.3.21 | "before" behaviour: compile-time constants, annotation targets |
 
 `src/main` compiles (warnings are expected and are what the slides show);
