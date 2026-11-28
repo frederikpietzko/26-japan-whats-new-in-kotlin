@@ -3,11 +3,11 @@ package richerrors
 data class User(val id: Long, val email: String)
 
 error object NotFound
-error object PermissionDenied
+error class PermissionDenied(val reason: String)
 
 fun loadUser(id: Long): User | NotFound | PermissionDenied =
     when {
-        id < 0 -> PermissionDenied
+        id < 0 -> PermissionDenied("admins only")
         id == 0L -> NotFound
         else -> User(id, "alice@example.com")
     }

@@ -29,7 +29,7 @@ fun loadUser(id: Long): UserResult
 ```
 ```kotlin no-compile
 error object NotFound
-error object PermissionDenied
+error class PermissionDenied(val reason: String)
 
 fun loadUser(id: Long): User | NotFound | PermissionDenied
 ```
@@ -47,7 +47,7 @@ kotlin {
 
 <!--
 - Today: exceptions nobody sees in the signature, or a sealed wrapper around every success
-- [click] Errors get their own hierarchy: error class, error object
+- [click] Errors get their own hierarchy: error object for the plain case, error class when the error carries data
 - The return type lists success and every error
 - Experimental in 2.5.20, JVM only: -Xrich-errors in a 2.5.20 dev build, KEEP-0462
 - Exceptions stay for bugs; rich errors are for expected failures
@@ -60,7 +60,7 @@ class: code-slide code-dense
 # Handling rich errors
 
 <SmartCast text="user" :line="4" :until="1">
-<InlineCompilerError text="when" :line="3" message="'when' expression must be exhaustive. Add the 'PermissionDenied' branch or an 'else' branch." :on="1">
+<InlineCompilerError text="when" :line="3" message="'when' expression must be exhaustive. Add the 'NotFound' branch or an 'else' branch." :on="1">
 
 ````md magic-move
 ```kotlin no-compile
@@ -77,7 +77,7 @@ fun get(@PathVariable id: Long): ResponseEntity<User> =
 fun get(@PathVariable id: Long): ResponseEntity<User> =
     when (val user = loadUser(id)) {
         is User -> ResponseEntity.ok(user)
-        is NotFound -> ResponseEntity.notFound().build()
+        is PermissionDenied -> ResponseEntity.status(FORBIDDEN).build()
     }
 ```
 ```kotlin no-compile
